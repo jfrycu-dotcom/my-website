@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Modern Page</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2, #ff758c);
+    background-size: 300% 300%;
+    animation: gradientMove 8s ease infinite;
+    color:white;
+}
+
+@keyframes gradientMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+header {
+    text-align:center;
+    padding:40px;
+}
+
+button {
+    padding:10px 18px;
+    margin:5px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+    background:white;
+    color:#764ba2;
+    transition:0.3s;
+    font-weight:500;
+}
+
+button:hover {
+    background:#764ba2;
+    color:white;
+    transform:translateY(-3px);
+}
+
+main {
+    max-width:700px;
+    margin:auto;
+    padding:0;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+}
+
+.section {
+    display:none;
+    opacity:0;
+    transform:translateY(20px);
+    transition:0.4s;
+    padding:35px;
+    text-align:center;
+}
+
+.active {
+    display:block;
+    opacity:1;
+    transform:translateY(0);
+}
+
+#profil {
+    background: linear-gradient(135deg, #4facfe, #00f2fe);
+    color:white;
+}
+
+#about {
+    background: linear-gradient(135deg, #43e97b, #38f9d7);
+    color:#222;
+}
+
+#kontak {
+    background: linear-gradient(135deg, #fa709a, #fee140);
+    color:#222;
+}
+
+/* FOTO PROFILE */
+img {
+    width:180px;
+    height:180px;
+    object-fit:cover;
+    border-radius:15px;
+    margin:15px 0;
+    transition:0.4s;
+    border:3px solid rgba(255,255,255,0.6);
+    box-shadow: 
+        0 10px 25px rgba(0,0,0,0.3),
+        0 0 15px rgba(255,255,255,0.4);
+}
+
+img:hover {
+    transform:scale(1.05) rotate(1deg);
+    box-shadow: 
+        0 20px 40px rgba(0,0,0,0.5),
+        0 0 25px rgba(255,255,255,0.7);
+}
+
+.lang-btn {
+    position:fixed;
+    top:10px;
+    right:10px;
+}
+
+.badge {
+    display:inline-block;
+    padding:6px 12px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.2);
+    margin-bottom:10px;
+    font-size:12px;
+}
+
+/* CARD */
+.card {
+    background: rgba(255,255,255,0.2);
+    padding:15px;
+    margin:10px 0;
+    border-radius:15px;
+    backdrop-filter: blur(5px);
+}
+
+/* LINK */
+a {
+    text-decoration:none;
+    font-weight:500;
+}
+
+#kontak a {
+    color:#222;
+}
+
+a:hover {
+    opacity:0.7;
+    text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="lang-btn">
+    <button onclick="setLang('id')">ID</button>
+    <button onclick="setLang('en')">EN</button>
+</div>
+
+<header>
+    <h1 id="title">Halaman Saya</h1>
+    <p id="subtitle">Klik menu untuk melihat isi</p>
+</header>
+
+<div style="text-align:center;">
+    <button onclick="showSection('profil')" id="btnProfil">Profil</button>
+    <button onclick="showSection('about')" id="btnAbout">About</button>
+    <button onclick="showSection('kontak')" id="btnKontak">Kontak</button>
+</div>
+
+<main>
+
+<!-- PROFIL -->
+<div id="profil" class="section">
+    <div class="badge">PROFILE</div>
+    <h2>Profil</h2>
+
+    <img src="foto.jpg.jpeg"><br>
+
+    <p id="profilText">
+        Nama saya, M. JEFRI<br>
+        Umur otw 21 tahun<br><br>
+        Saya adalah seseorang yang tertarik di bidang teknologi, selain itu saya mahasiswa Unsulbar semester 2 dan sekarang saya baru banget belajar website tipis-tipis.
+    </p>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+    <div class="badge">ABOUT</div>
+    <h2>About Me</h2>
+
+    <p id="aboutText">
+        Saya adalah mahasiswa yang sedang belajar dunia web development. 
+        Saat ini saya fokus memahami dasar-dasar coding dan terus mengembangkan skill saya.
+    </p>
+
+    <div class="card">
+        <strong>💻 Skill:</strong><br>
+        HTML (dasar)<br>
+        CSS (dasar)<br>
+        JavaScript (pemula)
+    </div>
+
+    <div class="card">
+        <strong>🎯 Tujuan:</strong><br>
+        Ingin menjadi web developer yang bisa membuat website keren dan interaktif.
+    </div>
+
+    <div class="card">
+        <strong>🔥 Motto:</strong><br>
+        "Belajar sedikit setiap hari lebih baik daripada tidak sama sekali."
+    </div>
+</div>
+
+<!-- KONTAK (UPDATED 🔥) -->
+<div id="kontak" class="section">
+    <div class="badge">CONTACT</div>
+    <h2>Kontak</h2>
+
+    <div class="card">
+        📧 <strong>Email</strong><br>
+        <a href="mailto:jfrycu@gmail.com">jfrycu@gmail.com</a>
+    </div>
+
+    <div class="card">
+        📱 <strong>WhatsApp</strong><br>
+        <a href="https://wa.me/6282296629271" target="_blank">Chat Saya</a>
+    </div>
+
+    <div class="card">
+        📸 <strong>Instagram</strong><br>
+        <a href="https://instagram.com/jfriiy_" target="_blank">@jfriiy_</a>
+    </div>
+
+    <p style="margin-top:15px; font-size:14px; opacity:0.8;">
+        Silakan hubungi saya untuk diskusi, belajar bareng, atau project kecil 🚀
+    </p>
+</div>
+
+</main>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function setLang(lang) {
+    if(lang === 'en') {
+        document.getElementById('title').innerText = 'My Page';
+        document.getElementById('subtitle').innerText = 'Click menu to see content';
+        document.getElementById('btnProfil').innerText = 'Profile';
+        document.getElementById('btnAbout').innerText = 'About';
+        document.getElementById('btnKontak').innerText = 'Contact';
+        document.getElementById('aboutText').innerText = 'I am a student learning web development and improving my coding skills step by step.';
+    } else {
+        document.getElementById('title').innerText = 'Halaman Saya';
+        document.getElementById('subtitle').innerText = 'Klik menu untuk melihat isi';
+        document.getElementById('btnProfil').innerText = 'Profil';
+        document.getElementById('btnAbout').innerText = 'About Me';
+        document.getElementById('btnKontak').innerText = 'Kontak';
+        document.getElementById('aboutText').innerText = 'Saya adalah mahasiswa yang sedang belajar dunia web development dan terus mengembangkan skill saya.';
+    }
+}
+</script>
+
+</body>
+</html>
